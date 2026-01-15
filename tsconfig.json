@@ -1,0 +1,27 @@
+{
+  "include": ["@types/**/*", "src/**/*", "__tests__/**/*", "__mocks__/**/*"],
+  "exclude": [
+    "node_modules",
+    "build"
+  ],
+  "ts-node": {
+    "transpileOnly": true,
+    "files": true
+  },
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "module": "NodeNext",
+    "target": "ES2022",
+    "declaration": true,
+    "sourceMap": true,
+    "outDir": "./build",
+    "incremental": true,
+    "isolatedModules": true,
+    "strict": true,
+    "moduleResolution": "NodeNext",
+    "baseUrl": "./src",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true
+  }
+}

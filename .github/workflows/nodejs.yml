@@ -1,0 +1,32 @@
+name: Node CI
+
+on:
+  push:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v1
+
+    - uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    - name: Start LocalStack
+      run: |
+        pip install localstack awscli-local
+        docker pull localstack/localstack
+        localstack start -d
+
+        echo "Waiting for LocalStack startup..."
+        localstack wait -t 30
+        echo "Startup complete"
+        awslocal sns create-topic --name sample-topic
+
+    - run: yarn install --immutable
+    - run: yarn build
+    - run: yarn lint
+    - run: yarn test
